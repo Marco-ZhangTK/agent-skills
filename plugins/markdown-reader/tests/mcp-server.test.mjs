@@ -103,7 +103,9 @@ describe('markdown-reader MCP Server stdio 集成测试', () => {
       assert.ok(openTool, '应注册 open_markdown 工具');
       assert.equal(openTool._meta?.ui?.resourceUri, 'ui://markdown-reader/app.html');
       const entrypoints = openTool._meta?.['com.google.antigravity/ui']?.entrypoints || [];
-      assert.ok(entrypoints.some((e) => e.type === 'aux_pane'));
+      const auxEntry = entrypoints.find((e) => e.type === 'aux_pane');
+      assert.ok(auxEntry, '应声明 aux_pane entrypoint');
+      assert.notEqual(auxEntry.hideFloatingComposer, true, '不应隐藏宿主底部对话输入框');
       assert.ok(entrypoints.some((e) => e.type === 'global'));
 
       for (const appToolName of [

@@ -176,6 +176,7 @@ const btnBackEl = $('btn-back') as HTMLButtonElement;
 const btnForwardEl = $('btn-forward') as HTMLButtonElement;
 const btnAttachEl = $('btn-attach') as HTMLButtonElement;
 const btnSummarizeEl = $('btn-summarize') as HTMLButtonElement;
+const btnCloseAppEl = $('btn-close-app') as HTMLButtonElement;
 const searchBarEl = $('search-bar');
 const searchInputEl = $('search-input') as HTMLInputElement;
 const searchCountEl = $('search-count');
@@ -1273,6 +1274,18 @@ docContentEl.addEventListener('click', (e) => {
 $('btn-sidebar').onclick = () => savePreferences({ showSidebar: !prefs.showSidebar });
 $('btn-toc').onclick = () => savePreferences({ showToc: !prefs.showToc });
 $('btn-home').onclick = () => guardDirty(() => void openHome());
+btnCloseAppEl.onclick = () =>
+  guardDirty(() => {
+    try {
+      void app.requestTeardown()?.catch?.(() => {});
+    } catch {
+      // 旧宿主不支持 requestTeardown 时静默降级
+    }
+    if (currentFile || currentDir) {
+      void openHome();
+    }
+    showToast('已退出阅读；如需彻底收起面板，可点侧栏右上角 ×/折叠按钮，或点击左侧任意会话返回');
+  });
 $('btn-refresh').onclick = () => guardDirty(() => {
   if (currentFile) void openFile(currentFile.path, undefined, false);
   else if (currentDir) void openDirectory(currentDir.dirPath, false);

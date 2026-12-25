@@ -172,7 +172,7 @@ server.registerTool(
       },
       'com.google.antigravity/ui': {
         entrypoints: [
-          { type: 'aux_pane', title: 'Markdown Reader', hideFloatingComposer: true },
+          { type: 'aux_pane', title: 'Markdown Reader' },
           { type: 'global', title: 'Markdown Reader' },
         ],
       },
