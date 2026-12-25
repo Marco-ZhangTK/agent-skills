@@ -1,0 +1,720 @@
+/*
+ * Markdown Reader 共享艺术主题、隐形图（Watermark）与全套同风格组件样式表。
+ * 所有隐形底纹均为纯离线 inline SVG（# 已编码为 %23），保持低透明度护眼不干扰正文。
+ * 同时用于 Antigravity 内置阅读器与 scripts/preview-in-browser.mjs 独立导出 HTML。
+ */
+
+/* ============================================================================
+ * 1. 六种可独立切换 / 混搭的隐形底纹（Pattern）
+ * ============================================================================ */
+
+body[data-pattern="blueprint"] .mr-main {
+  background-color: var(--mr-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M96 0H0v96' fill='none' stroke='%235a6570' stroke-width='0.6' opacity='0.14'/%3E%3Cpath d='M48 0v96M0 48h96' fill='none' stroke='%235a6570' stroke-width='0.4' opacity='0.08'/%3E%3Cpath d='M44 48h8M48 44v8' stroke='%23d96b27' stroke-width='0.9' opacity='0.14'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23d96b27' opacity='0.14'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+body[data-pattern="halftone"] .mr-main {
+  background-color: var(--mr-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Ccircle cx='5' cy='5' r='1.2' fill='%231b1b1b' opacity='0.055'/%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23d93829' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 22px 22px;
+}
+
+body[data-pattern="circuit"] .mr-main {
+  background-color: var(--mr-bg);
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M10 20h30l14 14h26M90 10v32l-14 14v24M16 92h28l12-12h40M70 110V94' fill='none' stroke='%2300e5ff' stroke-width='0.9' opacity='0.085'/%3E%3Ccircle cx='10' cy='20' r='2' fill='none' stroke='%23ff2a85' stroke-width='0.9' opacity='0.085'/%3E%3Ccircle cx='80' cy='34' r='2' fill='%2300e5ff' opacity='0.08'/%3E%3Ccircle cx='96' cy='80' r='2' fill='none' stroke='%2300e5ff' stroke-width='0.9' opacity='0.085'/%3E%3C/svg%3E");
+  background-size: 100% 4px, 120px 120px;
+}
+
+body[data-pattern="ink"] .mr-main {
+  background-color: var(--mr-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140' viewBox='0 0 220 140'%3E%3Cpath d='M0 108 Q45 78 92 104 T185 96 T220 108' fill='none' stroke='%236c7a74' stroke-width='1.1' opacity='0.08'/%3E%3Cpath d='M0 124 Q60 96 118 118 T220 114' fill='none' stroke='%238c7f6d' stroke-width='0.9' opacity='0.065'/%3E%3Cpath d='M152 34c8-7 22-7 30 0 7-3 15 2 14 10-8 3-44 3-52 0 0-7 4-10 8-10z' fill='none' stroke='%23a63429' stroke-width='0.7' opacity='0.065'/%3E%3Cpath d='M28 24h16v16H32v-8h8' fill='none' stroke='%236b5d4d' stroke-width='0.7' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 220px 140px;
+}
+
+body[data-pattern="editorial"] .mr-main {
+  background-color: var(--mr-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect x='12' y='12' width='96' height='96' fill='none' stroke='%237c2d3a' stroke-width='0.5' opacity='0.06'/%3E%3Cpath d='M60 8l4 4-4 4-4-4zM60 104l4 4-4 4-4-4zM8 60l4-4 4 4-4 4zM104 60l4-4 4 4-4 4z' fill='%23b08d57' opacity='0.085'/%3E%3Ccircle cx='60' cy='60' r='1.5' fill='%237c2d3a' opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+body[data-pattern="hexgrid"] .mr-main {
+  background-color: var(--mr-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='72' viewBox='0 0 84 72'%3E%3Cpolygon points='21,0 63,0 84,36 63,72 21,72 0,36' fill='none' stroke='%2338bdf8' stroke-width='0.75' opacity='0.07'/%3E%3Ccircle cx='21' cy='0' r='1.2' fill='%23a78bfa' opacity='0.11'/%3E%3Ccircle cx='63' cy='72' r='1.2' fill='%2338bdf8' opacity='0.1'/%3E%3Cpath d='M38 36h8M42 32v8' stroke='%2338bdf8' stroke-width='0.5' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 84px 72px;
+}
+
+/* ============================================================================
+ * 2. 工业风（industrial）：磨砂钢灰 + 警示橙 + 金属铭牌与铆钉组件
+ * ============================================================================ */
+
+body[data-theme="industrial"] {
+  --mr-bg: #e7e8ea;
+  --mr-surface: #dcdfe2;
+  --mr-surface-hover: #cfd4d9;
+  --mr-text: #22262a;
+  --mr-muted: #565e66;
+  --mr-border: rgba(34, 38, 42, 0.22);
+  --mr-accent: #d96b27;
+  --mr-accent-soft: rgba(217, 107, 39, 0.14);
+  --mr-code-bg: rgba(34, 38, 42, 0.1);
+  --mr-pre-bg: #1e2328;
+  --mr-pre-text: #e3e7eb;
+  --mr-quote-bg: rgba(34, 38, 42, 0.055);
+  --mr-mark-bg: #ffd29d;
+  --mr-mark-active: #d96b27;
+}
+
+body[data-theme="industrial"] .mr-topbar {
+  border-bottom: 2px solid #2e343a;
+}
+
+body[data-theme="industrial"] .mr-prose h1 {
+  border: 2px solid #2e343a;
+  border-left: 8px solid #d96b27;
+  background: linear-gradient(135deg, #f3f4f5, #e1e4e7);
+  padding: 12px 16px;
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+  box-shadow: 3px 3px 0 rgba(34, 38, 42, 0.16);
+}
+
+body[data-theme="industrial"] .mr-prose h2 {
+  border-bottom: 2px solid #2e343a;
+  padding: 0 0 6px 10px;
+  border-left: 4px solid #d96b27;
+}
+
+body[data-theme="industrial"] .mr-prose hr {
+  border: none;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 107, 39, 0.65) 0 8px,
+    rgba(34, 38, 42, 0.72) 8px 16px
+  );
+  opacity: 0.45;
+  border-radius: 1px;
+}
+
+body[data-theme="industrial"] .mr-prose blockquote,
+body[data-theme="industrial"] .mr-callout {
+  border: 1px solid #3a424a;
+  border-left: 5px solid var(--mr-accent);
+  border-radius: 2px;
+  position: relative;
+  background-image:
+    radial-gradient(circle at 8px 8px, rgba(34, 38, 42, 0.35) 1.5px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 8px) 8px, rgba(34, 38, 42, 0.35) 1.5px, transparent 1.8px);
+}
+
+body[data-theme="industrial"] .mr-code-block {
+  border-radius: 2px;
+  border: 2px solid #2e343a;
+  box-shadow: 4px 4px 0 rgba(34, 38, 42, 0.16);
+}
+
+body[data-theme="industrial"] .mr-code-head {
+  background: #2e343a;
+  border-bottom: 2px solid #d96b27;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body[data-theme="industrial"] .mr-table-wrap {
+  border-radius: 2px;
+  border: 1.5px solid #2e343a;
+}
+
+body[data-theme="industrial"] .mr-prose th {
+  background: #2e343a;
+  color: #f3f4f6;
+  font-family: var(--mr-font-mono);
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+}
+
+body[data-theme="industrial"] .mr-frontmatter,
+body[data-theme="industrial"] .mr-card {
+  border-radius: 2px;
+  border: 1.5px solid #3a424a;
+}
+
+body[data-theme="industrial"] .mr-tag {
+  border-radius: 2px;
+  border: 1px solid #d96b27;
+  font-family: var(--mr-font-mono);
+  font-weight: 600;
+}
+
+/* ============================================================================
+ * 3. 热漫风（manga）：纸白 + 浓墨黑框 + 热血朱红与硬阴影分镜组件
+ * ============================================================================ */
+
+body[data-theme="manga"] {
+  --mr-bg: #fffdf8;
+  --mr-surface: #fff3e4;
+  --mr-surface-hover: #ffe5c4;
+  --mr-text: #18181b;
+  --mr-muted: #52525b;
+  --mr-border: #18181b;
+  --mr-accent: #e11d48;
+  --mr-accent-soft: rgba(225, 29, 72, 0.12);
+  --mr-code-bg: #fff0c2;
+  --mr-pre-bg: #18181b;
+  --mr-pre-text: #fafafa;
+  --mr-quote-bg: #fff;
+  --mr-mark-bg: #fde047;
+  --mr-mark-active: #e11d48;
+}
+
+body[data-theme="manga"] .mr-topbar {
+  border-bottom: 2.5px solid #18181b;
+}
+
+body[data-theme="manga"] .mr-prose h1 {
+  background: #fde047;
+  color: #18181b;
+  border: 3px solid #18181b;
+  box-shadow: 5px 5px 0 #18181b;
+  padding: 10px 18px;
+  border-radius: 4px;
+  transform: skewX(-2deg);
+}
+
+body[data-theme="manga"] .mr-prose h2 {
+  display: inline-block;
+  border-bottom: 4px solid #e11d48;
+  padding: 2px 10px 4px 4px;
+  background: linear-gradient(transparent 62%, rgba(253, 224, 71, 0.65) 62%);
+}
+
+body[data-theme="manga"] .mr-prose hr {
+  border: none;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 8h13l3-5 4 10 4-5h16' fill='none' stroke='%2318181b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center;
+  opacity: 0.55;
+}
+
+body[data-theme="manga"] .mr-prose blockquote {
+  background: #ffffff;
+  border: 2.5px solid #18181b;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #18181b;
+  padding: 12px 18px;
+  position: relative;
+}
+
+body[data-theme="manga"] .mr-callout {
+  border: 2.5px solid #18181b;
+  border-left-width: 7px;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #18181b;
+}
+
+body[data-theme="manga"] .mr-code-block {
+  border: 2.5px solid #18181b;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #e11d48;
+}
+
+body[data-theme="manga"] .mr-code-head {
+  background: #e11d48;
+  color: #fff;
+  font-weight: 700;
+}
+
+body[data-theme="manga"] .mr-table-wrap {
+  border: 2.5px solid #18181b;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #18181b;
+}
+
+body[data-theme="manga"] .mr-prose th {
+  background: #18181b;
+  color: #fde047;
+}
+
+body[data-theme="manga"] .mr-frontmatter,
+body[data-theme="manga"] .mr-card {
+  border: 2px solid #18181b;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #18181b;
+}
+
+body[data-theme="manga"] .mr-tag {
+  background: #e11d48;
+  color: #fff;
+  border: 1.5px solid #18181b;
+  font-weight: 700;
+}
+
+body[data-theme="manga"] .mr-prose code {
+  border: 1px solid rgba(24, 24, 27, 0.25);
+}
+
+/* ============================================================================
+ * 4. 赛博朋克（cyberpunk）：深空蓝黑 + 赛博青/霓虹粉 + 切角全息终端组件
+ * ============================================================================ */
+
+body[data-theme="cyberpunk"] {
+  --mr-bg: #0b0e17;
+  --mr-surface: #121726;
+  --mr-surface-hover: #1b2338;
+  --mr-text: #d7e5f5;
+  --mr-muted: #7f94b2;
+  --mr-border: rgba(0, 229, 255, 0.26);
+  --mr-accent: #00e5ff;
+  --mr-accent-soft: rgba(0, 229, 255, 0.14);
+  --mr-code-bg: rgba(255, 42, 133, 0.16);
+  --mr-pre-bg: #070910;
+  --mr-pre-text: #d7e5f5;
+  --mr-quote-bg: rgba(0, 229, 255, 0.06);
+  --mr-mark-bg: rgba(255, 42, 133, 0.45);
+  --mr-mark-active: #00e5ff;
+}
+
+body[data-theme="cyberpunk"] .mr-topbar {
+  border-bottom: 1px solid rgba(0, 229, 255, 0.42);
+  box-shadow: 0 2px 14px rgba(0, 229, 255, 0.08);
+}
+
+body[data-theme="cyberpunk"] .mr-prose h1 {
+  color: #e8fbff;
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.16), rgba(255, 42, 133, 0.12) 70%, transparent);
+  border: 1px solid rgba(0, 229, 255, 0.48);
+  border-left: 5px solid #ff2a85;
+  padding: 12px 18px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+body[data-theme="cyberpunk"] .mr-prose h2 {
+  color: #6df0ff;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.35);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+}
+
+body[data-theme="cyberpunk"] .mr-prose hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00e5ff 25%, #ff2a85 75%, transparent);
+  opacity: 0.72;
+}
+
+body[data-theme="cyberpunk"] .mr-prose blockquote,
+body[data-theme="cyberpunk"] .mr-callout {
+  border: 1px solid rgba(0, 229, 255, 0.36);
+  border-left: 4px solid #ff2a85;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  background: rgba(18, 23, 38, 0.85);
+}
+
+body[data-theme="cyberpunk"] .mr-code-block {
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  border-radius: 2px;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.08);
+}
+
+body[data-theme="cyberpunk"] .mr-code-head {
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.16), rgba(255, 42, 133, 0.14));
+  color: #7ef2ff;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+body[data-theme="cyberpunk"] .mr-table-wrap {
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  border-radius: 2px;
+}
+
+body[data-theme="cyberpunk"] .mr-prose th {
+  background: rgba(0, 229, 255, 0.12);
+  color: #7ef2ff;
+  font-family: var(--mr-font-mono);
+}
+
+body[data-theme="cyberpunk"] .mr-prose code {
+  color: #ff7ab5;
+}
+
+body[data-theme="cyberpunk"] .mr-frontmatter,
+body[data-theme="cyberpunk"] .mr-card {
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  border-radius: 2px;
+}
+
+body[data-theme="cyberpunk"] .mr-tag {
+  background: rgba(255, 42, 133, 0.16);
+  color: #ff7ab5;
+  border: 1px solid rgba(255, 42, 133, 0.45);
+  border-radius: 2px;
+  font-family: var(--mr-font-mono);
+}
+
+body[data-theme="cyberpunk"] .mr-wikilink {
+  color: #7ef2ff;
+}
+
+/* ============================================================================
+ * 5. 中式古风（chinese）：宣纸米白 + 徽墨/朱砂红/青黛 + 印章与古籍组件
+ * ============================================================================ */
+
+body[data-theme="chinese"] {
+  --mr-bg: #f6f1e4;
+  --mr-surface: #ece4d1;
+  --mr-surface-hover: #e1d6bc;
+  --mr-text: #2c2620;
+  --mr-muted: #6c6152;
+  --mr-border: rgba(108, 97, 82, 0.24);
+  --mr-accent: #a63429;
+  --mr-accent-soft: rgba(166, 52, 41, 0.1);
+  --mr-code-bg: rgba(74, 94, 88, 0.1);
+  --mr-pre-bg: #232826;
+  --mr-pre-text: #eae4d4;
+  --mr-quote-bg: rgba(166, 52, 41, 0.045);
+  --mr-mark-bg: #f2cf8b;
+  --mr-mark-active: #a63429;
+  --mr-prose-font: "LXGW WenKai", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+}
+
+body[data-theme="chinese"] .mr-prose {
+  font-family: var(--mr-prose-font);
+  letter-spacing: 0.03em;
+}
+
+body[data-theme="chinese"] .mr-prose h1 {
+  color: #26201a;
+  border-bottom: 3px double #a63429;
+  padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body[data-theme="chinese"] .mr-prose h1::before {
+  content: "印";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f1e4;
+  background: #a63429;
+  border-radius: 3px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(246, 241, 228, 0.4);
+}
+
+body[data-theme="chinese"] .mr-prose h2 {
+  color: #3a4f4a;
+  border-bottom: 1px solid rgba(166, 52, 41, 0.35);
+  padding-left: 10px;
+  border-left: 4px solid #a63429;
+}
+
+body[data-theme="chinese"] .mr-prose hr {
+  border: none;
+  height: 14px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cline x1='0' y1='6' x2='100' y2='6' stroke='%23a63429' stroke-width='0.8' opacity='0.5'/%3E%3Cline x1='0' y1='9' x2='100' y2='9' stroke='%23a63429' stroke-width='0.5' opacity='0.35'/%3E%3Crect x='114' y='2' width='12' height='10' rx='1' fill='none' stroke='%23a63429' stroke-width='1.1' opacity='0.65'/%3E%3Ccircle cx='120' cy='7' r='2' fill='%23a63429' opacity='0.6'/%3E%3Cline x1='140' y1='6' x2='240' y2='6' stroke='%23a63429' stroke-width='0.8' opacity='0.5'/%3E%3Cline x1='140' y1='9' x2='240' y2='9' stroke='%23a63429' stroke-width='0.5' opacity='0.35'/%3E%3C/svg%3E") no-repeat center;
+}
+
+body[data-theme="chinese"] .mr-prose blockquote,
+body[data-theme="chinese"] .mr-callout {
+  border: 1px solid rgba(166, 52, 41, 0.35);
+  outline: 1px solid rgba(108, 97, 82, 0.22);
+  outline-offset: 3px;
+  border-left: 3px solid #a63429;
+  border-radius: 2px;
+  background: rgba(236, 228, 209, 0.55);
+}
+
+body[data-theme="chinese"] .mr-code-block {
+  border: 1px solid #3a4f4a;
+  border-radius: 3px;
+}
+
+body[data-theme="chinese"] .mr-code-head {
+  background: #3a4f4a;
+  color: #f2ecde;
+}
+
+body[data-theme="chinese"] .mr-table-wrap {
+  border: 1px solid #8c7b65;
+  outline: 1px solid rgba(140, 123, 101, 0.25);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+body[data-theme="chinese"] .mr-prose th {
+  background: rgba(166, 52, 41, 0.1);
+  color: #2c2620;
+  border-bottom: 1.5px solid rgba(166, 52, 41, 0.45);
+}
+
+body[data-theme="chinese"] .mr-frontmatter,
+body[data-theme="chinese"] .mr-card {
+  border: 1px solid rgba(140, 123, 101, 0.42);
+  border-radius: 2px;
+}
+
+body[data-theme="chinese"] .mr-tag {
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid #a63429;
+  color: #a63429;
+}
+
+/* ============================================================================
+ * 6. 欧美西式（western）：象牙书页 + 勃艮第红/复古鎏金 + 杂志期刊组件
+ * ============================================================================ */
+
+body[data-theme="western"] {
+  --mr-bg: #faf8f4;
+  --mr-surface: #f1ede4;
+  --mr-surface-hover: #e7e0d3;
+  --mr-text: #22201d;
+  --mr-muted: #665e53;
+  --mr-border: rgba(34, 32, 29, 0.18);
+  --mr-accent: #7c2d3a;
+  --mr-accent-soft: rgba(124, 45, 58, 0.09);
+  --mr-code-bg: rgba(124, 45, 58, 0.07);
+  --mr-pre-bg: #26211e;
+  --mr-pre-text: #f3ece2;
+  --mr-quote-bg: transparent;
+  --mr-mark-bg: #f6e3a7;
+  --mr-mark-active: #7c2d3a;
+  --mr-prose-font: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", "Noto Serif SC", serif;
+}
+
+body[data-theme="western"] .mr-prose {
+  font-family: var(--mr-prose-font);
+  line-height: 1.85;
+}
+
+body[data-theme="western"] .mr-prose h1 {
+  text-align: center;
+  border-top: 2px solid #22201d;
+  border-bottom: 1px solid #b08d57;
+  padding: 16px 8px 14px;
+  letter-spacing: 0.03em;
+  color: #7c2d3a;
+}
+
+body[data-theme="western"] .mr-prose h2 {
+  border-bottom: 1px solid #b08d57;
+  color: #2c2521;
+  font-variant-numeric: oldstyle-nums;
+}
+
+body[data-theme="western"] .mr-prose hr {
+  border: none;
+  text-align: center;
+  height: 22px;
+  line-height: 22px;
+  margin: 2.2em 0;
+  position: relative;
+}
+
+body[data-theme="western"] .mr-prose hr::before {
+  content: "❦";
+  display: inline-block;
+  color: #b08d57;
+  font-size: 18px;
+  padding: 0 12px;
+  background: var(--mr-bg);
+  position: relative;
+  z-index: 1;
+}
+
+body[data-theme="western"] .mr-prose hr::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 50%;
+  border-top: 1px solid rgba(176, 141, 87, 0.55);
+}
+
+body[data-theme="western"] .mr-prose blockquote {
+  border-left: none;
+  border-top: 1px solid #b08d57;
+  border-bottom: 1px solid #b08d57;
+  padding: 18px 28px;
+  font-style: italic;
+  position: relative;
+  color: #3a312c;
+}
+
+body[data-theme="western"] .mr-prose blockquote::before {
+  content: "“";
+  position: absolute;
+  left: 4px;
+  top: -4px;
+  font-size: 40px;
+  line-height: 1;
+  color: rgba(124, 45, 58, 0.35);
+  font-style: normal;
+}
+
+body[data-theme="western"] .mr-callout {
+  border-radius: 2px;
+  border-left-width: 3px;
+  border-top: 1px solid var(--mr-border);
+  border-bottom: 1px solid var(--mr-border);
+}
+
+body[data-theme="western"] .mr-code-block {
+  border-radius: 4px;
+  border: 1px solid #4a3f38;
+}
+
+body[data-theme="western"] .mr-code-head {
+  background: #362d28;
+  border-bottom: 1px solid #b08d57;
+  color: #e8d9bd;
+}
+
+body[data-theme="western"] .mr-table-wrap {
+  border: none;
+  border-top: 2px solid #22201d;
+  border-bottom: 2px solid #22201d;
+  border-radius: 0;
+}
+
+body[data-theme="western"] .mr-prose th {
+  background: transparent;
+  border-bottom: 1px solid #b08d57;
+  color: #7c2d3a;
+  font-weight: 700;
+}
+
+body[data-theme="western"] .mr-tag {
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid #b08d57;
+  color: #7c2d3a;
+}
+
+/* ============================================================================
+ * 7. 科幻星际（scifi）：星舰深蓝 + 冰蓝/量子紫 + 准星玻璃舱控制台组件
+ * ============================================================================ */
+
+body[data-theme="scifi"] {
+  --mr-bg: #081220;
+  --mr-surface: #0e1d31;
+  --mr-surface-hover: #152b47;
+  --mr-text: #d9ecff;
+  --mr-muted: #7ea1c4;
+  --mr-border: rgba(56, 189, 248, 0.24);
+  --mr-accent: #38bdf8;
+  --mr-accent-soft: rgba(56, 189, 248, 0.14);
+  --mr-code-bg: rgba(56, 189, 248, 0.13);
+  --mr-pre-bg: #050c17;
+  --mr-pre-text: #d9ecff;
+  --mr-quote-bg: rgba(14, 29, 49, 0.7);
+  --mr-mark-bg: rgba(167, 139, 250, 0.42);
+  --mr-mark-active: #38bdf8;
+}
+
+body[data-theme="scifi"] .mr-topbar {
+  border-bottom: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+body[data-theme="scifi"] .mr-prose h1 {
+  color: #e6f6ff;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.42);
+  border-left: 4px solid #38bdf8;
+  padding: 8px 14px 10px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.08) 55%, transparent);
+  letter-spacing: 0.03em;
+}
+
+body[data-theme="scifi"] .mr-prose h2 {
+  color: #93c5fd;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.35);
+}
+
+body[data-theme="scifi"] .mr-prose hr {
+  border: none;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' viewBox='0 0 64 10'%3E%3Cline x1='0' y1='5' x2='64' y2='5' stroke='%2338bdf8' stroke-width='0.7' opacity='0.45'/%3E%3Cline x1='0' y1='2' x2='0' y2='8' stroke='%2338bdf8' stroke-width='1.1' opacity='0.6'/%3E%3Cline x1='32' y1='3' x2='32' y2='7' stroke='%23a78bfa' stroke-width='0.9' opacity='0.55'/%3E%3C/svg%3E") repeat-x center;
+}
+
+body[data-theme="scifi"] .mr-prose blockquote,
+body[data-theme="scifi"] .mr-callout {
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 6px;
+  background:
+    linear-gradient(#38bdf8, #38bdf8) top left / 10px 2px no-repeat,
+    linear-gradient(#38bdf8, #38bdf8) top left / 2px 10px no-repeat,
+    linear-gradient(#a78bfa, #a78bfa) bottom right / 10px 2px no-repeat,
+    linear-gradient(#a78bfa, #a78bfa) bottom right / 2px 10px no-repeat,
+    rgba(14, 29, 49, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+body[data-theme="scifi"] .mr-code-block {
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 8px;
+}
+
+body[data-theme="scifi"] .mr-code-head {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.12));
+  color: #bae6fd;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+body[data-theme="scifi"] .mr-table-wrap {
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 6px;
+}
+
+body[data-theme="scifi"] .mr-prose th {
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+  font-family: var(--mr-font-mono);
+}
+
+body[data-theme="scifi"] .mr-frontmatter,
+body[data-theme="scifi"] .mr-card {
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  background: rgba(14, 29, 49, 0.78);
+}
+
+body[data-theme="scifi"] .mr-tag {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  font-family: var(--mr-font-mono);
+}
+
+/* ============================================================================
+ * 8. 暗色风格（cyberpunk / scifi / soft-dark）下 Callout 标题亮度微调
+ * ============================================================================ */
+
+body[data-theme="cyberpunk"] .mr-callout-note .mr-callout-title,
+body[data-theme="scifi"] .mr-callout-note .mr-callout-title,
+body[data-theme="soft-dark"] .mr-callout-note .mr-callout-title { color: #60a5fa; }
+body[data-theme="cyberpunk"] .mr-callout-tip .mr-callout-title,
+body[data-theme="scifi"] .mr-callout-tip .mr-callout-title,
+body[data-theme="soft-dark"] .mr-callout-tip .mr-callout-title { color: #34d399; }
+body[data-theme="cyberpunk"] .mr-callout-important .mr-callout-title,
+body[data-theme="scifi"] .mr-callout-important .mr-callout-title,
+body[data-theme="soft-dark"] .mr-callout-important .mr-callout-title { color: #a78bfa; }
+body[data-theme="cyberpunk"] .mr-callout-warning .mr-callout-title,
+body[data-theme="scifi"] .mr-callout-warning .mr-callout-title,
+body[data-theme="soft-dark"] .mr-callout-warning .mr-callout-title { color: #fbbf24; }
+body[data-theme="cyberpunk"] .mr-callout-caution .mr-callout-title,
+body[data-theme="scifi"] .mr-callout-caution .mr-callout-title,
+body[data-theme="soft-dark"] .mr-callout-caution .mr-callout-title { color: #f87171; }

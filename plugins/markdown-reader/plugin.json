@@ -1,0 +1,18 @@
+{
+  "name": "markdown-reader",
+  "displayName": "Markdown Reader",
+  "version": "1.2.0",
+  "description": "本地 Markdown 护眼阅读与编辑插件：内置 Antigravity 侧边栏/全局交互式阅读编辑器（MCP App）、浏览器秒开脚本与 Agent Skill，支持 10 套渲染风格（含工业风、热漫风、赛博朋克、中式古风、欧美西式、科幻星际）、6 种离线隐形底纹、全套同风格组件与一键编辑/分屏实时预览/原子保存。",
+  "author": {
+    "name": "Marco-ZhangTK",
+    "url": "https://github.com/Marco-ZhangTK"
+  },
+  "homepage": "https://github.com/Marco-ZhangTK/agent-skills",
+  "repository": "https://github.com/Marco-ZhangTK/agent-skills",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Markdown 风格与组件全景演示",
+    "用赛博朋克风阅读本地的 README.md",
+    "用中式古风在浏览器里打开这篇 Markdown 文档"
+  ]
+}
