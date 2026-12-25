@@ -88,6 +88,10 @@ body[data-theme="auto"][data-host-theme="dark"] {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -990,6 +994,45 @@ mark.mr-hit.active {
 
 .mr-btn.dirty {
   box-shadow: 0 0 0 2px var(--mr-accent-soft);
+}
+
+/* 最小化 / 收起折叠态 */
+body.mr-is-minimized,
+html:has(body.mr-is-minimized) {
+  height: auto;
+}
+
+.mr-minimized {
+  margin: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--mr-border);
+  background: var(--mr-surface);
+  color: var(--mr-text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mr-minimized-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mr-minimized-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mr-minimized-hint {
+  font-size: 12px;
+  color: var(--mr-muted);
+  line-height: 1.5;
 }
 
 @media (max-width: 900px) {

@@ -132,6 +132,9 @@ describe('markdown-reader MCP Server stdio 集成测试', () => {
       assert.ok(item.text.length > 0);
       assert.ok(!/<script[^>]+src=["']https?:/i.test(item.text), '禁止外部 CDN script');
       assert.ok(!/<link[^>]+href=["']https?:/i.test(item.text), '禁止外部 CDN stylesheet');
+      assert.ok(item.text.includes('[hidden]{display:none!important}') || item.text.includes('[hidden]'), '必须包含 [hidden] 强制隐藏规则');
+      assert.ok(item.text.includes('id="btn-minimize"'), '应包含收起按钮');
+      assert.ok(item.text.includes('id="btn-close-doc"'), '应包含关闭文档按钮');
 
       // 4. 调用 open_markdown({})
       const homeCall = await client.request('tools/call', {

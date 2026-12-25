@@ -135,6 +135,7 @@ let isSaving = false;
 let lastSavedText = '';
 let previewTimer: number | null = null;
 let pendingAction: (() => void) | null = null;
+let isMinimized = false;
 
 // DOM 引用
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -176,7 +177,12 @@ const btnBackEl = $('btn-back') as HTMLButtonElement;
 const btnForwardEl = $('btn-forward') as HTMLButtonElement;
 const btnAttachEl = $('btn-attach') as HTMLButtonElement;
 const btnSummarizeEl = $('btn-summarize') as HTMLButtonElement;
-const btnCloseAppEl = $('btn-close-app') as HTMLButtonElement;
+const btnCloseDocEl = $('btn-close-doc') as HTMLButtonElement;
+const btnMinimizeEl = $('btn-minimize') as HTMLButtonElement;
+const appShellEl = $('app');
+const minimizedViewEl = $('minimized-view');
+const minimizedTitleEl = $('minimized-title');
+const btnRestoreEl = $('btn-restore') as HTMLButtonElement;
 const searchBarEl = $('search-bar');
 const searchInputEl = $('search-input') as HTMLInputElement;
 const searchCountEl = $('search-count');
@@ -263,8 +269,31 @@ function applyPreferences() {
   btnSaveEl.hidden = !currentFile || !isEditing;
   btnSaveEl.textContent = isDirty ? '● 保存' : '保存';
   btnSaveEl.classList.toggle('dirty', isDirty);
+  btnCloseDocEl.hidden = !currentFile && !currentDir;
   editorPanesEl.classList.toggle('split', isEditing && isSplit);
   editorPreviewEl.hidden = !(isEditing && isSplit);
+}
+
+function setMinimized(next: boolean) {
+  isMinimized = next;
+  appShellEl.hidden = next;
+  minimizedViewEl.hidden = !next;
+  bodyEl.classList.toggle('mr-is-minimized', next);
+  if (next) {
+    const label = currentFile?.title || (currentDir ? currentDir.dirPath : '主页');
+    minimizedTitleEl.textContent = `Markdown Reader · ${label}（已收起）`;
+    try {
+      app.sendSizeChanged({ width: window.innerWidth, height: 92 });
+    } catch {
+      // 忽略宿主不支持或未连接
+    }
+  } else {
+    try {
+      app.sendSizeChanged({ width: window.innerWidth, height: Math.max(480, document.documentElement.scrollHeight) });
+    } catch {
+      // 忽略
+    }
+  }
 }
 
 function updateDirtyState() {
@@ -1187,6 +1216,7 @@ function focusSearchHit() {
 
 function handlePayload(payload: ToolPayload | undefined) {
   if (!payload) return;
+  if (isMinimized) setMinimized(false);
   if (Array.isArray(payload.recentFiles)) recentFiles = payload.recentFiles;
   if (Array.isArray(payload.quickRoots)) quickRoots = payload.quickRoots;
   if (payload.showcasePath) showcasePath = payload.showcasePath;
@@ -1274,18 +1304,9 @@ docContentEl.addEventListener('click', (e) => {
 $('btn-sidebar').onclick = () => savePreferences({ showSidebar: !prefs.showSidebar });
 $('btn-toc').onclick = () => savePreferences({ showToc: !prefs.showToc });
 $('btn-home').onclick = () => guardDirty(() => void openHome());
-btnCloseAppEl.onclick = () =>
-  guardDirty(() => {
-    try {
-      void app.requestTeardown()?.catch?.(() => {});
-    } catch {
-      // 旧宿主不支持 requestTeardown 时静默降级
-    }
-    if (currentFile || currentDir) {
-      void openHome();
-    }
-    showToast('已退出阅读；如需彻底收起面板，可点侧栏右上角 ×/折叠按钮，或点击左侧任意会话返回');
-  });
+btnCloseDocEl.onclick = () => guardDirty(() => void openHome());
+btnMinimizeEl.onclick = () => guardDirty(() => setMinimized(true));
+btnRestoreEl.onclick = () => setMinimized(false);
 $('btn-refresh').onclick = () => guardDirty(() => {
   if (currentFile) void openFile(currentFile.path, undefined, false);
   else if (currentDir) void openDirectory(currentDir.dirPath, false);

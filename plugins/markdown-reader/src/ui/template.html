@@ -74,7 +74,8 @@
         </button>
         <button id="btn-attach" class="mr-btn mr-accent-btn" hidden title="将当前文档附加到对话上下文">附加</button>
         <button id="btn-summarize" class="mr-btn mr-accent-btn" hidden title="让 AI 总结当前文档">总结</button>
-        <button id="btn-close-app" class="mr-btn mr-mini-btn" title="关闭当前阅读视图 / 请求收起插件" aria-label="关闭阅读视图">✕ 关闭</button>
+        <button id="btn-close-doc" class="mr-btn mr-mini-btn" hidden title="关闭当前文档并返回主页" aria-label="关闭当前文档">✕ 关闭文档</button>
+        <button id="btn-minimize" class="mr-btn mr-mini-btn" title="收起 / 最小化阅读器" aria-label="收起阅读器">— 收起</button>
       </div>
     </header>
 
@@ -144,6 +145,13 @@
         <nav id="toc-list" class="mr-toc-list"></nav>
       </aside>
     </div>
+  </div>
+  <div id="minimized-view" class="mr-minimized" hidden>
+    <div class="mr-minimized-bar">
+      <span id="minimized-title" class="mr-minimized-title">Markdown Reader（已收起）</span>
+      <button id="btn-restore" class="mr-btn mr-accent-btn">展开阅读</button>
+    </div>
+    <div class="mr-minimized-hint">提示：插件运行在沙箱内无法直接关掉 Antigravity 外层窗口；若需关闭整个侧栏请点击外层面板右上角 ×/折叠图标，全屏模式请点击左侧任意会话返回。</div>
   </div>
   <div id="toast" class="mr-toast" hidden></div>
   <script>/*__INLINE_JS__*/</script>
