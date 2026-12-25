@@ -14,6 +14,7 @@ Antigravity 专属本地 Markdown 护眼阅读与编辑插件，包含 **MCP App
   - 主题艺术风格（6 套，均带专属同风格组件）：工业风 (`industrial`)、热漫风 (`manga`)、赛博朋克 (`cyberpunk`)、中式古风 (`chinese`)、欧美西式 (`western`)、科幻星际 (`scifi`)
   - 隐形图 (`pattern`)：随风格 / 关闭 / `blueprint` / `halftone` / `circuit` / `ink` / `editorial` / `hexgrid`
 - **零外部 CDN**：所有 JS、CSS、KaTeX 字体与隐形 SVG 底纹均离线内联。
+- **自动打开规则（`rules/AGENTS.md`）**：Agent 生成面向用户的 `.md` 文档后自动在侧边栏拉起护眼阅读器（防打扰、仅打开主文档），禁用插件即可一并关闭。
 
 ## 安装方式
 
